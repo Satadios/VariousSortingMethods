@@ -15,6 +15,7 @@ int is_sorted(const int *massive, size_t count);
 
 #endif
 
+//Creating an array with random values within a range
 int* random_array(size_t count,int min,int max) {
     if (min > max) { return NULL; }
     int *array = (int *)malloc(count * sizeof(int));
@@ -26,6 +27,7 @@ int* random_array(size_t count,int min,int max) {
     return array;
 }
 
+//Checking an Array That Has Already Been Sorted
 int is_sorted(const int *massive, size_t count) {
     for (size_t i = 0; i + 1 < count; i++) {
         if (massive[i] > massive[i + 1]) return 0;
@@ -33,6 +35,7 @@ int is_sorted(const int *massive, size_t count) {
     return 1;
 }
 
+//Sorting Using the Simplest Sorting Method
 void simplest_sort(int *massive, size_t index_array, size_t count) {
     if (massive == NULL ||count < 2) { return; }
 
@@ -46,6 +49,7 @@ void simplest_sort(int *massive, size_t index_array, size_t count) {
     }
 }
 
+//Sorting Using Exchange Sorting
 void exchange_sort(int *massive, size_t index_array, size_t count) {
     if (massive == NULL ||count < 2) { return; }
 
@@ -58,6 +62,7 @@ void exchange_sort(int *massive, size_t index_array, size_t count) {
     }
 }
 
+//Sorting Using Insertion Sorting
 void insert_sort(int *massive, size_t index_array, size_t count) {
     if (massive == NULL ||count < 2) { return; }
 
@@ -73,6 +78,7 @@ void insert_sort(int *massive, size_t index_array, size_t count) {
     }
 }
 
+//Sorting Using “Sort by Selection”
 void selection_sort(int *massive, size_t index_array, size_t count) {
     if (massive == NULL ||count < 2) { return; }
 
@@ -90,6 +96,7 @@ void selection_sort(int *massive, size_t index_array, size_t count) {
     }
 }
 
+//Sorting Using Merge Sort
 void merge_sort(int *a, int *b, int l,int r) {
     if (l < r) {
         int c = (l + r) / 2;
