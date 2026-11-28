@@ -1,44 +1,71 @@
-//
-// Created by Satadios on 11/19/26.
-//
-
-#ifndef FULLLAB03_FUNC_SORTING_H
-#define FULLLAB03_FUNC_SORTING_H
+#ifndef FUNC_SORTING_H
+#define FUNC_SORTING_H
+#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-
-#endif
 #include <stdio.h>
 
+int* random_array(size_t count,int min,int max);
+void simplest_sort(int *massive, size_t start, size_t count);
+void exchange_sort(int *massive, size_t start, size_t count);
+void insert_sort(int *massive, size_t start, size_t count);
+void selection_sort(int *massive, size_t start, size_t count);
+void MergeSort(int *massive, size_t index_array, size_t count);
+int is_sorted(const int *massive, size_t count);
+
+#endif
+
+int* random_array(size_t count,int min,int max) {
+    if (min > max) { return NULL; }
+    int *array = (int *)malloc(count * sizeof(int));
+
+    if (array == NULL) { return NULL; }
+    for (int i = 0; i < count; i++) {
+        array[i] = rand() % (max - min + 1) + min;
+    }
+    return array;
+}
+
+int is_sorted(const int *massive, size_t count) {
+    for (size_t i = 0; i + 1 < count; i++) {
+        if (massive[i] > massive[i + 1]) return 0;
+    }
+    return 1;
+}
+
 void simplest_sort(int *massive, size_t index_array, size_t count) {
-    for (size_t i = index_array; i < index_array + count; i++) {
+    if (massive == NULL ||count < 2) { return; }
+
+    for (size_t i = index_array; i + 1 < index_array + count; i++) {
         if (massive[i] > massive[i + 1]) {
-            int tmp = massive[i];
+            int t_massive = massive[i];
             massive[i] = massive[i + 1];
-            massive[i + 1] = tmp;
-            i = index_array;
+            massive[i + 1] = t_massive;
+            i = index_array - 1;
         }
     }
 }
 
 void exchange_sort(int *massive, size_t index_array, size_t count) {
+    if (massive == NULL ||count < 2) { return; }
+
     for (int forward = index_array; forward < index_array + count; forward++) {
-        for (int back = forward; back > index_array; back--) {
-            if (massive[back] < massive[back - 1]) {
+        for (int back = forward; back > index_array && massive[back] < massive[back - 1]; back--) {
                 int shablon = massive[back];
                 massive[back] = massive[back - 1];
                 massive[back - 1] = shablon;
-            }
         }
     }
 }
 
 void insert_sort(int *massive, size_t index_array, size_t count) {
+    if (massive == NULL ||count < 2) { return; }
+
     for (int symbol = index_array; symbol < index_array + count; symbol++) {
         int value = massive[symbol];
         int back = symbol - 1;
 
-        while (back >= index_array && massive[back] > value) {
+        while (back >= (int)index_array && massive[back] > value) {
             massive[back + 1] = massive[back];
             back--;
         }
@@ -47,14 +74,16 @@ void insert_sort(int *massive, size_t index_array, size_t count) {
 }
 
 void selection_sort(int *massive, size_t index_array, size_t count) {
-    while (count > 0) {
-        int maxNumber = 0;
+    if (massive == NULL ||count < 2) { return; }
+
+    while (count > 1) {
+        int maxNumber = index_array;
         for (int i = index_array + 1; i < index_array + count; i++) {
             if (massive[i] > massive[maxNumber]) {
                 maxNumber = i;
             }
         }
-        int blank = massive[count - 1];
+        int blank = massive[index_array + count - 1];
         massive[index_array + count - 1] = massive[maxNumber];
         massive[maxNumber] = blank;
         count--;
@@ -70,7 +99,7 @@ void merge_sort(int *a, int *b, int l,int r) {
         int j = c + 1;
         int k = l;
         while (i <= c && j <= r) {
-            if (b[i] < b[j]) {
+            if (b[i] <= b[j]) {
                 a[k++] = b[i++];
             } else {
                 a[k++] = b[j++];
@@ -82,9 +111,13 @@ void merge_sort(int *a, int *b, int l,int r) {
     }
 }
 
-void MergeSort(int *a, int n) {
-    int *b = (int *)malloc(n * sizeof(int));
-    memcpy(b, a,n * sizeof(int));
-    merge_sort(a , b,0,n - 1);
+void MergeSort(int *massive, size_t index_array, size_t count) {
+    if (massive == NULL || count < 2) return;
+    int *a = massive + index_array;
+    int *b = (int *)malloc(count * sizeof(int));
+    if (b == NULL) return;
+
+    memcpy(b, a, count * sizeof(int));
+    merge_sort(a, b, 0, (int)count - 1);
     free(b);
 }
