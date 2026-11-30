@@ -11,8 +11,7 @@ void exchange_sort(int *massive, size_t start, size_t count);
 void insert_sort(int *massive, size_t start, size_t count);
 void selection_sort(int *massive, size_t start, size_t count);
 void MergeSort(int *massive, size_t index_array, size_t count);
-int is_sorted(const int *massive, size_t count);
-
+int isSorted(int *masive, size_t index_array, size_t count);
 #endif
 
 //Creating an array with random values within a range
@@ -27,14 +26,14 @@ int* random_array(size_t count,int min,int max) {
     return array;
 }
 
-//Checking an Array That Has Already Been Sorted
-int is_sorted(const int *massive, size_t count) {
-    for (size_t i = 0; i + 1 < count; i++) {
-        if (massive[i] > massive[i + 1]) return 0;
+int isSorted(int *massive, size_t index_array, size_t count) {
+    for (int i = index_array; i + 1 < index_array + count; i++) {
+        if (massive[i] > massive[i + 1]) {
+            return 0;
+        }
     }
     return 1;
 }
-
 //Sorting Using the Simplest Sorting Method
 void simplest_sort(int *massive, size_t index_array, size_t count) {
     if (massive == NULL ||count < 2) { return; }
@@ -99,7 +98,9 @@ void selection_sort(int *massive, size_t index_array, size_t count) {
 //Sorting Using Merge Sort
 void merge_sort(int *a, int *b, int l,int r) {
     if (l < r) {
+        //division into two parts
         int c = (l + r) / 2;
+        //recursion with split parts
         merge_sort(b, a,l,c);
         merge_sort(b,a,c+1,r);
         int i = l;
@@ -112,6 +113,7 @@ void merge_sort(int *a, int *b, int l,int r) {
                 a[k++] = b[j++];
             }
         }
+        //adding tails
         while (i <= c) { a[k++] = b[i++]; }
         while (j <= r) { a[k++] = b[j++]; }
 
