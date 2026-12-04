@@ -5,4 +5,5 @@ set(CMAKE_C_STANDARD 11)
 
 add_executable(FullLab03 main.c
         func_sorting.h
+        func_sorting.c
 )
