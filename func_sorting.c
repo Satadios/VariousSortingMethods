@@ -5,13 +5,31 @@
 #include "func_sorting.h"
 
 //Creating an array with random values within a range
-int* random_array(size_t count,int min,int max) {
+int* random_array(size_t count,int min,int max,size_t typefill) {
     if (min > max) { return NULL; }
     int *array = (int *)malloc(count * sizeof(int));
 
     if (array == NULL) { return NULL; }
+
+    long long range = (long long)max - min + 1;
+
     for (int i = 0; i < count; i++) {
-        array[i] = rand() % (max - min + 1) + min;
+        if (typefill == 0) {
+            array[i] = rand() % range + min;
+        } else {
+            long long begin = min + range * (long long)i/(long long)count;
+            long long end = min + range * (long long)(i+1)/(long long)count-1;
+
+            if (end < begin) {end = begin;}
+
+            int a = (int)(begin +rand() % (end - begin + 1));
+
+            if (typefill == 1) {
+                array[i] = a;
+            } else if (typefill == 2) {
+                array[count - 1 - i] = a;
+            }
+        }
     }
     return array;
 }

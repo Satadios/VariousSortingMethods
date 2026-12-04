@@ -11,6 +11,7 @@ int main(void) {
     srand(time(NULL));
 
     size_t count;
+    size_t typeFill;
     int randMin;
     int randMax;
     size_t index_array;
@@ -34,8 +35,9 @@ int main(void) {
 
     const size_t size = sizeof(sort_funcs) / sizeof(sort_funcs[0]);
 
-    printf("Number of elements in an array:\n");
-    if (scanf("%zu", &count) != 1) {
+    printf("Number of elements in an array and array filling type:\n");
+    printf("0.random filling, 1.increasing fill, 2.decreasing fill \n");
+    if (scanf("%zu %zu", &count, &typeFill) != 2) {
         printf("Input error\n");
         return 0;
     }else if (count <= 0) {
@@ -97,7 +99,7 @@ int main(void) {
         return 0;
     }
 
-    int *m = random_array(count, randMin, randMax);
+    int *m = random_array(count, randMin, randMax,typeFill);
 
     if (m == NULL) {
         printf("Error\n");
