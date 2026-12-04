@@ -37,7 +37,7 @@ int main(void) {
 
     printf("Number of elements in an array and array filling type:\n");
     printf("0.random filling, 1.increasing fill, 2.decreasing fill \n");
-    if (scanf("%zu %zu", &count, &typeFill) != 2) {
+    if (scanf("%zu %zu", &count, &typeFill) != 2 || count == 0 || typeFill > 2) {
         printf("Input error\n");
         return 0;
     }else if (count <= 0) {
