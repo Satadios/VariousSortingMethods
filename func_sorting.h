@@ -1,7 +1,7 @@
 #ifndef FUNC_SORTING_H
 #define FUNC_SORTING_H
 
-int* random_array(size_t count,int min,int max);
+int* random_array(size_t count,int min,int max, size_t typefill);
 void simplest_sort(int *massive, size_t start, size_t count);
 void exchange_sort(int *massive, size_t start, size_t count);
 void insert_sort(int *massive, size_t start, size_t count);
