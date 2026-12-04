@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 //1.6 sort merge(сортировка слиянием)
 void merge_sort(int *a, int *b, int l,int r) {
     if (l < r) {
@@ -31,12 +32,18 @@ void MergeSort(int *a, int n) {
 
 int main()
 {
-    int a[] = {};
-    int n = sizeof(a)/sizeof(a[0]);
+    int size_massive;
+    if (scanf("%d", &size_massive) > 0 && size_massive > 0) {
+        int massive[size_massive];
 
-    MergeSort(a, n);
-    for (int i = 0; i < 9; i++) {
-        printf("%d", a[i]);
+        for (int i = 0; i < size_massive; i++) {
+            scanf("%d", &massive[i]);
+        }
+
+        MergeSort(massive, size_massive);
+        for (int i = 0; i < 9; i++) {
+            printf("%d", massive[i]);
+        }
     }
     return 0;
 }
