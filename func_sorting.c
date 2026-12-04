@@ -7,19 +7,23 @@
 //Creating an array with random values within a range
 int* random_array(size_t count,int min,int max,size_t typefill) {
     if (min > max) { return NULL; }
-    int a;
     int *array = (int *)malloc(count * sizeof(int));
 
     if (array == NULL) { return NULL; }
+
+    long long range = (long long)max - min + 1;
+
     for (int i = 0; i < count; i++) {
         if (typefill == 0) {
-            array[i] = rand() % (max - min + 1) + min;
+            array[i] = rand() % range + min;
         } else {
-            int o = min + (max - min + 1) * i/count;
-            int op = min + (max - min + 1) * (i+1)/count-1;
+            long long begin = min + range * (long long)i/(long long)count;
+            long long end = min + range * (long long)(i+1)/(long long)count-1;
 
-            if (op < o) {op = o;}
-            a = (int)(o +rand() % (op - o + 1));
+            if (end < begin) {end = begin;}
+
+            int a = (int)(begin +rand() % (end - begin + 1));
+
             if (typefill == 1) {
                 array[i] = a;
             } else if (typefill == 2) {
