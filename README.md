@@ -32,7 +32,13 @@ This project was completed as a laboratory work for the course "Software Enginee
 VariousSortingMethods/
 ├── main.c           # data entry, running selected sort operations, displaying results
 ├── func_sorting.h   # array generation, validation, sorting algorithms
-└── CMakeLists.txt
+├── CMakeLists.txt
+└── sorts            # implementation of sorters as standalone programmes
+    ├── simplest_sort.c
+    ├── exchange_sort.c
+    ├── sorting_inserts.c
+    ├── sorting_selection.c
+    └── merge_sort.c
 ```
 
 ## Build and run
