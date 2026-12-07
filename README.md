@@ -2,7 +2,7 @@
 
 ### by Satadios
 
-This repository is intended for studying various types of sorting, their complexity and execution time. 
+This repository is designed to explore different types of sorting algorithms, their complexity and the time taken to perform the sorting.
 
 # About
 
