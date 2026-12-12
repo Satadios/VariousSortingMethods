@@ -12,6 +12,7 @@ int main(void) {
     const char *Favorites[] = {
         "Do not sort",
         "By Name",
+        "By Filling Type"
         "By completion time"
     };
 
@@ -170,22 +171,7 @@ int main(void) {
         clock_t end = clock();
 
         double t = (double) (end - start) / CLOCKS_PER_SEC;
-        /* Dont need because we have Table
-        if (count < 101) {
-            for (int k = 0; k < count; k++) {
-                printf("%d ", work[k]);
-            }
-        }
-        printf("\n\nSorting method: %s", NameSort[selected[i]]);
-        printf("\nStatus: %s", isSorted(work, index_array, sort_count) ? "Sorted" : "Not Sorted");
-        printf("\nTime: %.6f sec.\n\n", t);
 
-
-        printf("\n\nSorting method: %s", NameSort[selected[i]]);
-        printf("\nStatus: %s", isSorted(work, index_array, sort_count) ? "Sorted" : "Not Sorted");
-        printf("\nTime: %.6f sec.\n\n", t);
-
-        */
         allsort[i].nameSort = (enum Name_Sorting)selected[i];
         allsort[i].typeSort = (enum TypeSort)typeFill;
         allsort[i].size = sort_count;
@@ -201,17 +187,16 @@ int main(void) {
                allsort[i].size,
                allsort[i].time);
     }
-    /*
+
     int choose_sorting_in_table;
 
     printf("\nBy which parameter should the table values be sorted? \n");
-    for (size_t i = 0; i < 3; i++) {
+    for (size_t i = 0; i < 4; i++) {
         printf("%zu. %s\n", i, Favorites[i]);
     }
     if (scanf("%d", &choose_sorting_in_table) != 1) {
         printf("Input error\n");
     }
-    */
 
 
     free(work);
