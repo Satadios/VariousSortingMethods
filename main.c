@@ -12,7 +12,7 @@ int main(void) {
     const char *Favorites[] = {
         "Do not sort",
         "By Name",
-        "By Filling Type"
+        "By Filling Type",
         "By completion time"
     };
 
@@ -28,6 +28,7 @@ int main(void) {
         random_filling,
         increasing_filling,
         decreasing_filling,
+        FILL_TYPES
     };
 
 
@@ -43,7 +44,6 @@ int main(void) {
     srand(time(NULL));
 
     size_t count;
-    size_t typeFill;
     int randMin;
     int randMax;
     size_t index_array;
@@ -74,11 +74,7 @@ int main(void) {
     const size_t size = sizeof(sort_funcs) / sizeof(sort_funcs[0]);
 
     printf("Number of elements in an array and array filling type:\n");
-    printf("0.random filling, 1.increasing fill, 2.decreasing fill \n");
-    if (scanf("%zu %zu", &count, &typeFill) != 2 || count == 0 || typeFill > 2) {
-        printf("Input error\n");
-        return 0;
-    }else if (count <= 0) {
+    if (scanf("%zu", &count) != 1 || count <= 0) {
         printf("Input error\n");
         return 0;
     }
@@ -114,7 +110,7 @@ int main(void) {
         return 0;
     }
 
-    struct DataSort allsort[count_selected * 4];
+    struct DataSort allsort[count_selected];
 
     printf("Sorting Type\n");
     for (size_t i = 0; i < size; i++) {
@@ -129,6 +125,22 @@ int main(void) {
         }
     }
 
+    printf("For your convenience, here are the filters you’ve selected\n");
+    for (int i = 0; i < count_selected; i++) {
+        printf("%d. %s ", i, NameSort[selected[i]]);
+    }
+
+    printf("\nSelect a fill type for each sort\n");
+    for (size_t i = 0; i < 3; i++) {
+        printf("%zu. %s\n", i, NameFill[i]);
+    }
+    int ArrayFill[count_selected];
+    for (int i = 0; i < count_selected; i++) {
+        if (scanf("%d", &ArrayFill[i]) != 1 || ArrayFill[i] < 0) {
+            printf("Input error\n");
+            return 0;
+        }
+    }
     if (randMin > randMax) {
         printf("Error: min is greater than max.\n");
         return 0;
@@ -139,43 +151,37 @@ int main(void) {
         return 0;
     }
 
-    int *m = random_array(count, randMin, randMax,typeFill);
+    int *base[FILL_TYPES] = {NULL};   // по одному исходному массиву на тип
 
-    if (m == NULL) {
-        printf("Error\n");
-        return 0;
-    }
-
-    if (count < 101) {
-        printf("Original array:");
-        for (int i = 0; i < count; i++) {
-            printf("%d ", m[i]);
-        }
-    }
-
-    printf("\n\n");
-
-
-    int *work = (int *)malloc(count * sizeof(int));
+    int *work = malloc(count * sizeof *work);
     if (work == NULL) {
         printf("Error\n");
-        free(m);
         return 0;
     }
 
-    for (size_t i = 0; i < count_selected; i++) {
-        memcpy(work, m, count * sizeof(int));
+    for (int i = 0; i < count_selected; i++) {
+        int fill = ArrayFill[i];
+
+        if (base[fill] == NULL) {
+            base[fill] = random_array(count, randMin, randMax, fill);
+            if (base[fill] == NULL) {
+                printf("Error\n");
+                for (int j = 0; j < FILL_TYPES; j++) free(base[j]);
+                free(work);
+                return 0;
+            }
+        }
+
+        memcpy(work, base[fill], count * sizeof *work);
 
         clock_t start = clock();
         sort_funcs[selected[i]](work, index_array, sort_count);
         clock_t end = clock();
 
-        double t = (double) (end - start) / CLOCKS_PER_SEC;
-
         allsort[i].nameSort = (enum Name_Sorting)selected[i];
-        allsort[i].typeSort = (enum TypeSort)typeFill;
+        allsort[i].typeSort = (enum TypeSort)fill;
         allsort[i].size = sort_count;
-        allsort[i].time = t;
+        allsort[i].time = (double)(end - start) / CLOCKS_PER_SEC;
     }
 
     // итоговая таблица из массива структур
@@ -198,9 +204,11 @@ int main(void) {
         printf("Input error\n");
     }
 
+    
 
+    for (int j = 0; j < FILL_TYPES; j++) free(base[j]);   // free(NULL) безопасен
     free(work);
-    free(m);
+
 
 
     return 0;
