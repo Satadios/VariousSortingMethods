@@ -59,26 +59,27 @@ gcc main.c -o lab3
 
 Once it has started, enter the value
 
-1. Number of elements in an array (PLEASE NOTE: An array with more than 100 elements will not be displayed) and type filling
+1. Number of elements in an array
 2. The minimum range for random array filling
 3. The maximum range for random array filling
 4. Sorting begins with this element.
 5. The number of elements to be sorted
 6. Number of sortings
 7. Sorting algorithms that will be applied to the array
+8. Fill method: fill each array
+9. A method for sorting a data table
 
 ```
 Number of elements in an array and array filling type:
-0.random filling, 1.increasing fill, 2.decreasing fill 
-100 0 
+1000
 Minimum random number:
--100 
+-100
 Maximum random number:
-100
+500
 Which element start sorting from:
 0
 The number of elements to be sorted:
-100
+1000
 How many sort:
 5
 Sorting Type
@@ -87,15 +88,34 @@ Sorting Type
 2. Insert sort
 3. Selection sort
 4. MergeSort
-0 1 2 3 4
-Original array:48 37 42 69 -50 31 22 87 -61 -62 -80 68 29 -50 -3 -48 -30 50 -63 58 41 -59 -40 -21 -67 -45 8 74 39 -56 -49 -64 31 93 -96 32 -27 -23 18 13 -35 -11 -20 95 39 28 -54 -92 -73 -67 67 19 -26 77 98 7 -68 6 -70 71 0 -19 57 -69 -27 62 63 -3 89 -70 -91 -47 -31 -61 -53 -92 17 -57 67 -5 -23 -17 -87 51 -40 -90 -92 -8 -34 89 -88 67 -30 69 48 -7 -20 -40 90 -32 
+4 4 4 1 2
+For your convenience, here are the filters you’ve selected
+0. MergeSort 1. MergeSort 2. MergeSort 3. Exchange sort 4. Insert sort 
+Select a fill type for each sort
+0. random
+1. increasing
+2. decreasing
+0 1 2 0 0
+Sort             Fill         Elements   Time (sec)
+MergeSort        random       1000       0.000186
+MergeSort        increasing   1000       0.000072
+MergeSort        decreasing   1000       0.000075
+Exchange sort    random       1000       0.001787
+Insert sort      random       1000       0.001092
+
+By which parameter should the table values be sorted? 
+0. Do not sort
+1. By Name
+2. By Filling Type
+3. By completion time
+3
 
 Sort             Fill         Elements   Time (sec)
-Simplest sort    random       100        0.000783
-Exchange sort    random       100        0.000028
-Insert sort      random       100        0.000019
-Selection sort   random       100        0.000037
-MergeSort        random       100        0.000036
+MergeSort        increasing   1000       0.000072
+MergeSort        decreasing   1000       0.000075
+MergeSort        random       1000       0.000186
+Insert sort      random       1000       0.001092
+Exchange sort    random       1000       0.001787
 
 ```
 
