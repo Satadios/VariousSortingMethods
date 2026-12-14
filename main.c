@@ -247,7 +247,5 @@ int main(void) {
     }
     free(work);
 
-
-
     return 0;
 }
