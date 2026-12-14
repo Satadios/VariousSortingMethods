@@ -60,65 +60,64 @@ gcc main.c -o lab3
 
 Once it has started, enter the value
 
-1. Number of elements in an array (PLEASE NOTE: An array with more than 100 elements will not be displayed)
+1. Number of elements in an array
 2. The minimum range for random array filling
 3. The maximum range for random array filling
 4. Sorting begins with this element.
 5. The number of elements to be sorted
 6. Number of sortings
 7. Sorting algorithms that will be applied to the array
+8. Fill method: fill each array
+9. A method for sorting a data table
 
 ```
-Number of elements in an array:
-100
+Number of elements in an array and array filling type:
+1000
 Minimum random number:
 -100
 Maximum random number:
-100
+500
 Which element start sorting from:
-50
+0
 The number of elements to be sorted:
-50
+1000
 How many sort:
-5 
+5
 Sorting Type
 0. Simplest sort
 1. Exchange sort
 2. Insert sort
 3. Selection sort
 4. MergeSort
-0 1 2 3 4 
-Original array:-97 -72 93 -52 -19 11 86 -65 20 82 -98 29 -62 -21 0 -91 73 -57 -45 98 54 27 -47 0 79 2 -63 37 91 -90 -93 44 89 51 43 -31 -39 -22 -45 81 -90 -43 -41 -52 -13 59 -42 -41 52 -37 -94 6 40 -41 56 -31 12 43 -95 2 53 64 -55 -9 14 88 11 25 -34 66 -45 -24 -78 14 -26 -41 -78 -18 18 25 -5 25 -70 -65 34 36 -46 -55 -22 -41 47 81 73 43 -79 -64 -20 32 61 -4 
+4 4 4 1 2
+For your convenience, here are the filters you’ve selected
+0. MergeSort 1. MergeSort 2. MergeSort 3. Exchange sort 4. Insert sort 
+Select a fill type for each sort
+0. random
+1. increasing
+2. decreasing
+0 1 2 0 0
+Sort             Fill         Elements   Time (sec)
+MergeSort        random       1000       0.000186
+MergeSort        increasing   1000       0.000072
+MergeSort        decreasing   1000       0.000075
+Exchange sort    random       1000       0.001787
+Insert sort      random       1000       0.001092
 
--97 -72 93 -52 -19 11 86 -65 20 82 -98 29 -62 -21 0 -91 73 -57 -45 98 54 27 -47 0 79 2 -63 37 91 -90 -93 44 89 51 43 -31 -39 -22 -45 81 -90 -43 -41 -52 -13 59 -42 -41 52 -37 -95 -94 -79 -78 -78 -70 -65 -64 -55 -55 -46 -45 -41 -41 -41 -34 -31 -26 -24 -22 -20 -18 -9 -5 -4 2 6 11 12 14 14 18 25 25 25 32 34 36 40 43 43 47 53 56 61 64 66 73 81 88 
+By which parameter should the table values be sorted? 
+0. Do not sort
+1. By Name
+2. By Filling Type
+3. By completion time
+3
 
-Sorting method: Simplest sort
-Status: Sorted
-Time: 0.000078 sec.
+Sort             Fill         Elements   Time (sec)
+MergeSort        increasing   1000       0.000072
+MergeSort        decreasing   1000       0.000075
+MergeSort        random       1000       0.000186
+Insert sort      random       1000       0.001092
+Exchange sort    random       1000       0.001787
 
--97 -72 93 -52 -19 11 86 -65 20 82 -98 29 -62 -21 0 -91 73 -57 -45 98 54 27 -47 0 79 2 -63 37 91 -90 -93 44 89 51 43 -31 -39 -22 -45 81 -90 -43 -41 -52 -13 59 -42 -41 52 -37 -95 -94 -79 -78 -78 -70 -65 -64 -55 -55 -46 -45 -41 -41 -41 -34 -31 -26 -24 -22 -20 -18 -9 -5 -4 2 6 11 12 14 14 18 25 25 25 32 34 36 40 43 43 47 53 56 61 64 66 73 81 88 
-
-Sorting method: Exchange sort
-Status: Sorted
-Time: 0.000008 sec.
-
--97 -72 93 -52 -19 11 86 -65 20 82 -98 29 -62 -21 0 -91 73 -57 -45 98 54 27 -47 0 79 2 -63 37 91 -90 -93 44 89 51 43 -31 -39 -22 -45 81 -90 -43 -41 -52 -13 59 -42 -41 52 -37 -95 -94 -79 -78 -78 -70 -65 -64 -55 -55 -46 -45 -41 -41 -41 -34 -31 -26 -24 -22 -20 -18 -9 -5 -4 2 6 11 12 14 14 18 25 25 25 32 34 36 40 43 43 47 53 56 61 64 66 73 81 88 
-
-Sorting method: Insert sort
-Status: Sorted
-Time: 0.000007 sec.
-
--97 -72 93 -52 -19 11 86 -65 20 82 -98 29 -62 -21 0 -91 73 -57 -45 98 54 27 -47 0 79 2 -63 37 91 -90 -93 44 89 51 43 -31 -39 -22 -45 81 -90 -43 -41 -52 -13 59 -42 -41 52 -37 -95 -94 -79 -78 -78 -70 -65 -64 -55 -55 -46 -45 -41 -41 -41 -34 -31 -26 -24 -22 -20 -18 -9 -5 -4 2 6 11 12 14 14 18 25 25 25 32 34 36 40 43 43 47 53 56 61 64 66 73 81 88 
-
-Sorting method: Selection sort
-Status: Sorted
-Time: 0.000012 sec.
-
--97 -72 93 -52 -19 11 86 -65 20 82 -98 29 -62 -21 0 -91 73 -57 -45 98 54 27 -47 0 79 2 -63 37 91 -90 -93 44 89 51 43 -31 -39 -22 -45 81 -90 -43 -41 -52 -13 59 -42 -41 52 -37 -95 -94 -79 -78 -78 -70 -65 -64 -55 -55 -46 -45 -41 -41 -41 -34 -31 -26 -24 -22 -20 -18 -9 -5 -4 2 6 11 12 14 14 18 25 25 25 32 34 36 40 43 43 47 53 56 61 64 66 73 81 88 
-
-Sorting method: MergeSort
-Status: Sorted
-Time: 0.000010 sec.
 ```
 
 ## Test Environment
