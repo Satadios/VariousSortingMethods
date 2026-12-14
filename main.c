@@ -65,6 +65,8 @@ int main(void) {
         "MergeSort"
     };
 
+
+
     const char *NameFill[] = {
         "random",
         "increasing",
@@ -151,7 +153,7 @@ int main(void) {
         return 0;
     }
 
-    int *base[FILL_TYPES] = {NULL};   // по одному исходному массиву на тип
+    int *base[FILL_TYPES] = {NULL};
 
     int *work = malloc(count * sizeof *work);
     if (work == NULL) {
@@ -184,7 +186,7 @@ int main(void) {
         allsort[i].time = (double)(end - start) / CLOCKS_PER_SEC;
     }
 
-    // итоговая таблица из массива структур
+
     printf("%-16s %-12s %-10s %s\n", "Sort", "Fill", "Elements", "Time (sec)");
     for (int i = 0; i < count_selected; i++) {
         printf("%-16s %-12s %-10zu %.6f\n",
@@ -200,13 +202,49 @@ int main(void) {
     for (size_t i = 0; i < 4; i++) {
         printf("%zu. %s\n", i, Favorites[i]);
     }
+
     if (scanf("%d", &choose_sorting_in_table) != 1) {
         printf("Input error\n");
     }
 
-    
 
-    for (int j = 0; j < FILL_TYPES; j++) free(base[j]);   // free(NULL) безопасен
+    if (choose_sorting_in_table != 0) {
+        const struct DataSort *ptr[count_selected];
+        for (int i = 0; i < count_selected; i++) {
+            ptr[i] = &allsort[i];
+        }
+
+        for (int i = 0; i < count_selected - 1; i++) {
+            for (int j = 0; j < count_selected - 1 - i; j++) {
+                const struct DataSort *a = ptr[j];
+                const struct DataSort *b = ptr[j + 1];
+                int need_swap;
+
+                if (choose_sorting_in_table == 1) {
+                    need_swap = strcmp(NameSort[a->nameSort], NameSort[b->nameSort]) > 0;
+                } else if (choose_sorting_in_table == 2) {
+                    need_swap = strcmp(NameFill[a->typeSort], NameFill[b->typeSort]) > 0;
+                } else {
+                    need_swap = a->time > b->time;
+                }
+
+                if (need_swap) {
+                    ptr[j] = b;
+                    ptr[j + 1] = a;
+                }
+            }
+        }
+
+        printf("\n%-16s %-12s %-10s %s\n", "Sort", "Fill", "Elements", "Time (sec)");
+        for (int i = 0; i < count_selected; i++) {
+            const struct DataSort *row = ptr[i];
+            printf("%-16s %-12s %-10zu %.6f\n",
+                   NameSort[row->nameSort],
+                   NameFill[row->typeSort],
+                   (size_t)row->size,
+                   row->time);
+        }
+    }
     free(work);
 
 
