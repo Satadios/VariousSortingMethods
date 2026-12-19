@@ -250,33 +250,6 @@ int main(void) {
                    row->time);
         }
     }
-
-
-    /*
-    // итоговая таблица из массива структур
-    printf("%-16s %-12s %-10s %s\n", "Sort", "Fill", "Elements", "Time (sec)");
-    for (int i = 0; i < count_selected; i++) {
-        printf("%-16s %-12s %-10zu %.6f\n",
-               NameSort[allsort[i].nameSort],
-               NameFill[allsort[i].typeSort],
-               allsort[i].size,
-               allsort[i].time);
-    }
-    */
-
-    /*
-    int choose_sorting_in_table;
-
-    printf("\nBy which parameter should the table values be sorted? \n");
-    for (size_t i = 0; i < 3; i++) {
-        printf("%zu. %s\n", i, Favorites[i]);
-    }
-    if (scanf("%d", &choose_sorting_in_table) != 1) {
-        printf("Input error\n");
-    }
-    */
-
-
     free(work);
 
     return 0;
