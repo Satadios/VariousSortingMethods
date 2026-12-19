@@ -220,12 +220,17 @@ int main(void) {
                 const struct DataSort *b = ptr[j + 1];
                 int need_swap;
 
-                if (choose_sorting_in_table == 1) {
-                    need_swap = strcmp(NameSort[a->nameSort], NameSort[b->nameSort]) > 0;
-                } else if (choose_sorting_in_table == 2) {
-                    need_swap = strcmp(NameFill[a->typeSort], NameFill[b->typeSort]) > 0;
-                } else {
-                    need_swap = a->time > b->time;
+                switch (choose_sorting_in_table) {
+                    case 1:
+                        need_swap = strcmp(NameSort[a->nameSort], NameSort[b->nameSort]) > 0;
+                        break;
+                    case 2:
+                        need_swap = strcmp(NameFill[a->typeSort], NameFill[b->typeSort]) > 0;
+                        break;
+                    default:
+                        need_swap = a->time > b->time;
+                        break;
+
                 }
 
                 if (need_swap) {
