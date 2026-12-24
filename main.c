@@ -75,7 +75,7 @@ int main(void) {
 
     const size_t size = sizeof(sort_funcs) / sizeof(sort_funcs[0]);
 
-    printf("Number of elements in an array and array filling type:\n");
+    printf("Number of elements in an array:\n");
     if (scanf("%zu", &count) != 1 || count <= 0) {
         printf("Input error\n");
         return 0;
@@ -112,13 +112,24 @@ int main(void) {
         return 0;
     }
 
-    struct DataSort allsort[count_selected];
 
-    printf("Sorting Type\n");
+    struct DataSort *allsort = calloc(count_selected, sizeof *allsort);
+    int *ArrayFill = calloc(count_selected, sizeof *ArrayFill);
+    int *selected  = calloc(count_selected, sizeof *selected);
+
+    if (allsort == NULL || selected == NULL || ArrayFill == NULL) {
+        printf("Memory error\n");
+        free(allsort);
+        free(selected);
+        free(ArrayFill);
+        return 0;
+    }
+
+    printf("Sorting Type ( example: 3 5 0 1 2 ) \n");
     for (size_t i = 0; i < size; i++) {
         printf("%zu. %s\n", i, NameSort[i]);
     }
-    int selected[count_selected];
+
 
     for (int i = 0; i < count_selected; i++) {
         if (scanf("%d", &selected[i]) != 1 || selected[i] < 0 || selected[i] >= size) {
@@ -126,7 +137,6 @@ int main(void) {
             return 0;
         }
     }
-
     printf("For your convenience, here are the filters you’ve selected\n");
     for (int i = 0; i < count_selected; i++) {
         printf("%d. %s ", i, NameSort[selected[i]]);
@@ -136,7 +146,7 @@ int main(void) {
     for (size_t i = 0; i < 3; i++) {
         printf("%zu. %s\n", i, NameFill[i]);
     }
-    int ArrayFill[count_selected];
+
     for (int i = 0; i < count_selected; i++) {
         if (scanf("%d", &ArrayFill[i]) != 1 || ArrayFill[i] < 0) {
             printf("Input error\n");
@@ -209,8 +219,14 @@ int main(void) {
 
 
     if (choose_sorting_in_table != 0) {
-        const struct DataSort *ptr[count_selected];
+        const struct DataSort **ptr = malloc(count_selected * sizeof *ptr);
+        if (ptr == NULL) {
+            printf("Memory error\n");
+            return 0;
+        }
+
         for (int i = 0; i < count_selected; i++) {
+
             ptr[i] = &allsort[i];
         }
 
@@ -250,7 +266,10 @@ int main(void) {
                    row->time);
         }
     }
+    for (int j = 0; j < FILL_TYPES; j++) free(base[j]);
     free(work);
-
+    free(ArrayFill);
+    free(selected);
+    free(allsort);
     return 0;
 }
