@@ -16,30 +16,6 @@ int main(void) {
         "By completion time"
     };
 
-    enum Name_Sorting {
-        Simplest_sort,
-        Exchange_sort,
-        Insert_sort,
-        Selection_sort,
-        Merge_sort
-    };
-
-    enum TypeSort {
-        random_filling,
-        increasing_filling,
-        decreasing_filling,
-        FILL_TYPES
-    };
-
-
-
-    struct DataSort {
-        enum Name_Sorting nameSort;
-        enum TypeSort typeSort;
-        int size;
-        double time;
-    };
-
 
     srand(time(NULL));
 
@@ -55,22 +31,6 @@ int main(void) {
         insert_sort,
         selection_sort,
         MergeSort
-    };
-
-    const char *NameSort[] = {
-        "Simplest sort",
-        "Exchange sort",
-        "Insert sort",
-        "Selection sort",
-        "MergeSort"
-    };
-
-
-
-    const char *NameFill[] = {
-        "random",
-        "increasing",
-        "decreasing"
     };
 
     const size_t size = sizeof(sort_funcs) / sizeof(sort_funcs[0]);
@@ -148,7 +108,7 @@ int main(void) {
     }
 
     for (int i = 0; i < count_selected; i++) {
-        if (scanf("%d", &ArrayFill[i]) != 1 || ArrayFill[i] < 0) {
+        if (scanf("%d", &ArrayFill[i]) != 1 || ArrayFill[i] < 0 || ArrayFill[i] >= FILL_TYPES) {
             printf("Input error\n");
             return 0;
         }
@@ -213,8 +173,10 @@ int main(void) {
         printf("%zu. %s\n", i, Favorites[i]);
     }
 
-    if (scanf("%d", &choose_sorting_in_table) != 1) {
+    if (scanf("%d", &choose_sorting_in_table) != 1 ||
+    choose_sorting_in_table < 0 || choose_sorting_in_table > 3) {
         printf("Input error\n");
+        choose_sorting_in_table = 0;
     }
 
 
@@ -226,35 +188,10 @@ int main(void) {
         }
 
         for (int i = 0; i < count_selected; i++) {
-
             ptr[i] = &allsort[i];
         }
 
-        for (int i = 0; i < count_selected - 1; i++) {
-            for (int j = 0; j < count_selected - 1 - i; j++) {
-                const struct DataSort *a = ptr[j];
-                const struct DataSort *b = ptr[j + 1];
-                int need_swap;
-
-                switch (choose_sorting_in_table) {
-                    case 1:
-                        need_swap = strcmp(NameSort[a->nameSort], NameSort[b->nameSort]) > 0;
-                        break;
-                    case 2:
-                        need_swap = strcmp(NameFill[a->typeSort], NameFill[b->typeSort]) > 0;
-                        break;
-                    default:
-                        need_swap = a->time > b->time;
-                        break;
-
-                }
-
-                if (need_swap) {
-                    ptr[j] = b;
-                    ptr[j + 1] = a;
-                }
-            }
-        }
+        sort_table(ptr, count_selected, choose_sorting_in_table);
 
         printf("\n%-16s %-12s %-10s %s\n", "Sort", "Fill", "Elements", "Time (sec)");
         for (int i = 0; i < count_selected; i++) {
@@ -265,6 +202,7 @@ int main(void) {
                    (size_t)row->size,
                    row->time);
         }
+        free(ptr);
     }
     for (int j = 0; j < FILL_TYPES; j++) free(base[j]);
     free(work);

@@ -4,6 +4,20 @@
 #include <stdio.h>
 #include "func_sorting.h"
 
+const char *const NameSort[] = {
+    "Simplest sort",
+    "Exchange sort",
+    "Insert sort",
+    "Selection sort",
+    "MergeSort"
+};
+
+const char *const NameFill[] = {
+    "random",
+    "increasing",
+    "decreasing"
+};
+
 //Creating an array with random values within a range
 int* random_array(size_t count,int min,int max,size_t typefill) {
     if (min > max) { return NULL; }
@@ -137,4 +151,26 @@ void MergeSort(int *massive, size_t index_array, size_t count) {
     memcpy(b, a, count * sizeof(int));
     merge_sort(a, b, 0, (int)count - 1);
     free(b);
+}
+
+
+static int need_swap(const struct DataSort *a, const struct DataSort *b, int key) {
+    switch (key) {
+        case 1:  return strcmp(NameSort[a->nameSort], NameSort[b->nameSort]) > 0;
+        case 2:  return strcmp(NameFill[a->typeSort], NameFill[b->typeSort]) > 0;
+        case 3:  return a->time > b->time;
+        default: return 0;
+    }
+}
+
+void sort_table(const struct DataSort **ptr, int n, int key) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (need_swap(ptr[j], ptr[j + 1], key)) {
+                const struct DataSort *tmp = ptr[j];
+                ptr[j] = ptr[j + 1];
+                ptr[j + 1] = tmp;
+            }
+        }
+    }
 }
