@@ -22,8 +22,6 @@ int main(void) {
     size_t count;
     int randMin;
     int randMax;
-    size_t index_array;
-    size_t sort_count;
 
     const SortFunc sort_funcs[] = {
         simplest_sort,
@@ -49,18 +47,6 @@ int main(void) {
 
     printf("Maximum random number:\n");
     if (scanf("%d", &randMax) != 1) {
-        printf("Input error\n");
-        return 0;
-    }
-
-    printf("Which element start sorting from:\n");
-    if (scanf("%zu", &index_array) != 1) {
-        printf("Input error\n");
-        return 0;
-    }
-
-    printf("The number of elements to be sorted:\n");
-    if (scanf("%zu", &sort_count) != 1) {
         printf("Input error\n");
         return 0;
     }
@@ -118,11 +104,6 @@ int main(void) {
         return 0;
     }
 
-    if (index_array > count || sort_count > count - index_array) {
-        printf("Input error\n");
-        return 0;
-    }
-
     int *base[FILL_TYPES] = {NULL};
 
     int *work = malloc(count * sizeof *work);
@@ -147,12 +128,12 @@ int main(void) {
         memcpy(work, base[fill], count * sizeof *work);
 
         clock_t start = clock();
-        sort_funcs[selected[i]](work, index_array, sort_count);
+        sort_funcs[selected[i]](work, 0, count);
         clock_t end = clock();
 
         allsort[i].nameSort = (enum Name_Sorting)selected[i];
         allsort[i].typeSort = (enum TypeSort)fill;
-        allsort[i].size = sort_count;
+        allsort[i].size = count;
         allsort[i].time = (double)(end - start) / CLOCKS_PER_SEC;
     }
 

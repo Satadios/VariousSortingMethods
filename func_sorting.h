@@ -21,7 +21,7 @@ enum TypeSort {
 struct DataSort {
     enum Name_Sorting nameSort;
     enum TypeSort typeSort;
-    int size;
+    size_t size;
     double time;
 };
 
